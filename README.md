@@ -6,6 +6,7 @@ A Chrome extension that saves tab groups as bookmark folders.
 
 - Lists all tab groups in the current window
 - Saves all tabs in a group as bookmarks inside a chosen folder
+- Copies the URLs of all tabs in a group to the clipboard, one per line
 - Skips duplicate URLs automatically
 - Prompts for a name if the group is unnamed
 
@@ -15,6 +16,8 @@ A Chrome extension that saves tab groups as bookmark folders.
 2. Select a tab group to save
 3. Choose a destination bookmark folder
 4. Click **Save Here**
+
+To copy the URLs of a group, click **Copy URLs** next to its name.
 
 ## Permissions
 

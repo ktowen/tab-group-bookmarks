@@ -219,6 +219,19 @@ button {
   background: #e8f0fe;
 }
 
+.btn-copy {
+  flex-shrink: 0;
+  min-width: 80px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.btn-copy:disabled {
+  background: transparent;
+  color: #80868b;
+  cursor: default;
+}
+
 /* ── Result ──────────────────────────────────────── */
 
 #result-message {

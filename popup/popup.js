@@ -58,7 +58,14 @@ function renderGroupList(groups) {
     item.innerHTML = `
       <span class="color-dot ${group.color}"></span>
       <span class="group-name">${escapeHtml(displayName)}</span>
+      <button class="btn-secondary btn-copy">Copy URLs</button>
     `;
+    const copyBtn = item.querySelector('.btn-copy');
+    copyBtn.disabled = group.tabs.length === 0;
+    copyBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      copyGroupUrls(group, copyBtn);
+    });
     item.addEventListener('click', () => onGroupSelected(group));
     list.appendChild(item);
   }
@@ -73,6 +80,20 @@ async function init() {
     document.getElementById('group-list').innerHTML =
       `<div class="empty-state">Failed to load tab groups.<br>${escapeHtml(err.message)}</div>`;
   }
+}
+
+// ── Copy URLs ─────────────────────────────────────────────────────
+
+async function copyGroupUrls(group, button) {
+  try {
+    await navigator.clipboard.writeText(group.tabs.map(t => t.url).join('\n'));
+    button.textContent = 'Copied!';
+  } catch (err) {
+    console.error(err);
+    button.textContent = 'Failed';
+  }
+  clearTimeout(button.resetTimer);
+  button.resetTimer = setTimeout(() => { button.textContent = 'Copy URLs'; }, 1500);
 }
 
 // ── Group Selection ───────────────────────────────────────────────
