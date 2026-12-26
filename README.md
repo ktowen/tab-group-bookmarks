@@ -2,6 +2,10 @@
 
 A Chrome extension that saves tab groups as bookmark folders.
 
+[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/tab-group-bookmarks/nagofdenmijmaimokdgglgbgfokkejho)
+
+<img src="docs/popup-groups.png" width="320" alt="List of tab groups with a Copy URLs button for each group"> <img src="docs/popup-folders.png" width="320" alt="Bookmark folder picker">
+
 ## Features
 
 - Lists all tab groups in the current window
